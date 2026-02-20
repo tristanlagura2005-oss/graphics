@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hero</title>
+  <style>
+    :root{
+      /* Overlay colors (tweak alpha for darkness/lightness) */
+      --overlay-top: rgba(0, 122, 187, 0.05);
+      --overlay-mid: rgba(0, 93, 168, 0.42);
+      --overlay-bottom: rgba(0, 52, 125, 0.90);
+
+      /* Overlay stops */
+      --overlay-stop-top: 0%;
+      --overlay-stop-mid: 55%;
+      --overlay-stop-bottom: 100%;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    body{
+      margin: 0;
+      overflow-x: hidden;
+      background: #000; /* prevents any edge flash around the hero */
+    }
+
+    .hero{
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      display: block;
+      overflow: hidden;
+
+      /* Crop control (favor the right side where the closest house is) */
+      --hero-img-pos: 82% 45%;
+    }
+
+    @supports (min-height: 100svh){
+      .hero{ min-height: 100svh; }
+    }
+
+    @media (min-width: 768px){
+      .hero{
+        min-height: 70vh;
+        --hero-img-pos: 80% 62%;
+      }
+      @supports (min-height: 70svh){
+        .hero{ min-height: 70svh; }
+      }
+    }
+
+    .hero picture{
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero img{
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: var(--hero-img-pos);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Blue overlay gradient on top of the image */
+    .hero::after{
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        var(--overlay-top) var(--overlay-stop-top),
+        var(--overlay-mid) var(--overlay-stop-mid),
+        var(--overlay-bottom) var(--overlay-stop-bottom)
+      );
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <section class="hero" aria-label="Neighborhood homes hero">
+    <picture>
+      <source media="(min-width: 768px)" srcset="houses-desktop.jpg" />
+      <img
+        src="houses-mobile.jpg"
+        alt=""
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
+  </section>
+
+  <!--
+  Tuning Tips
+  - Overlay too dark/light overall: tweak the alpha (last number) in --overlay-top, --overlay-mid, and/or --overlay-bottom.
+  - Overlay gets dark too early: move the transition DOWN by increasing --overlay-stop-mid (e.g., 60%) and/or increasing --overlay-stop-top.
+  - Overlay gets dark too late: move the transition UP by decreasing --overlay-stop-mid (e.g., 50%) and/or decreasing --overlay-stop-bottom (e.g., 95%).
+  - Crop is off (needs more/less of the rightmost house): adjust --hero-img-pos (first value = x%, second value = y%).
+  -->
+</body>
+</html>
